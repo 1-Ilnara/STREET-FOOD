@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="STREET FOOD — шаурма, закуски и напитки в Уральске."
+    />
+    <title>STREET FOOD — Шаурма в Уральске</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="menu.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a href="#" class="logo">STREET FOOD</a>
+        <button class="header__order" id="header-order">Собрать заказ</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="hero.mp4" type="video/mp4" />
+        </video>
+        <div class="container hero__content">
+          <p class="hero__subtitle">ГОРЯЧО. СОЧНО. ВКУСНО.</p>
+          <h1 class="hero__title">STREET FOOD</h1>
+          <p class="hero__description">Твоя любимая шаурма начинается здесь!</p>
+          <button class="button button--primary" id="hero-order">
+            Собрать заказ
+          </button>
+          <p class="hero__info">Уральск · Абая, 57</p>
+        </div>
+      </section>
+      <section class="menu section" id="menu">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-heading__subtitle">ВЫБИРАЙ СВОЁ</p>
+            <h2 class="section-heading__title">Наше меню</h2>
+          </div>
+          <div class="menu-category" id="shawarma">
+            <h3 class="menu-category__title">Шаурма</h3>
+            <div class="menu-grid" id="shawarma-list"></div>
+          </div>
+          <div class="menu-category" id="snacks">
+            <h3 class="menu-category__title">Закуски</h3>
+            <div class="menu-grid" id="snacks-list"></div>
+          </div>
+          <div class="menu-category" id="drinks">
+            <h3 class="menu-category__title">Напитки</h3>
+            <div class="menu-grid" id="drinks-list"></div>
+          </div>
+        </div>
+      </section>
+      <section class="cart section" id="cart">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-heading__subtitle">ТВОЙ ВЫБОР</p>
+            <h2 class="section-heading__title">Твой заказ</h2>
+          </div>
+          <div class="cart__content" id="cart-items"></div>
+          <div class="cart__footer" style="display: block">
+            <p class="cart__total">Итого: <span id="cart-total">0 ₸</span></p>
+            <form class="checkout-form" id="checkout-form" novalidate>
+              <h3 class="checkout-form__title">Оформление заказа</h3>
+              <div class="checkout-field">
+                <label for="customer-name">Ваше имя *</label
+                ><input
+                  id="customer-name"
+                  name="customerName"
+                  required
+                  maxlength="60"
+                  placeholder="Введите ваше имя"
+                />
+              </div>
+              <div class="checkout-field">
+                <label for="delivery-method">Способ получения *</label
+                ><select id="delivery-method" name="deliveryMethod" required>
+                  <option value="pickup">Самовывоз</option>
+                  <option value="delivery">Доставка</option>
+                </select>
+              </div>
+              <div class="checkout-field" id="address-field" hidden>
+                <label for="customer-address">Адрес доставки *</label
+                ><input
+                  id="customer-address"
+                  name="customerAddress"
+                  maxlength="200"
+                  placeholder="Улица, дом, квартира"
+                />
+              </div>
+              <div class="checkout-field">
+                <label for="order-comment">Комментарий к заказу</label
+                ><textarea
+                  id="order-comment"
+                  name="orderComment"
+                  rows="3"
+                  maxlength="500"
+                ></textarea>
+              </div>
+              <p
+                class="checkout-message"
+                id="checkout-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div class="checkout-buttons">
+                <button type="submit" class="button button--primary">
+                  Заказать в Telegram</button
+                ><button
+                  type="button"
+                  class="button button--copy"
+                  id="copy-order-button"
+                >
+                  Скопировать заказ
+                </button>
+              </div>
+              <p class="checkout-hint">
+                После открытия Telegram нажмите «Отправить».
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="contacts section" id="contacts">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-heading__subtitle">ЖДЁМ ТЕБЯ</p>
+            <h2 class="section-heading__title">Контакты</h2>
+          </div>
+          <div class="contacts__content">
+            <div class="contact-item">
+              <h3>Наш адрес</h3>
+              <p>Уральск, улица Абая, 57</p>
+            </div>
+            <div class="contact-item">
+              <h3>Время работы</h3>
+              <p>Ежедневно: 08:00–00:00</p>
+            </div>
+            <div class="contact-item">
+              <h3>Название</h3>
+              <p>STREET FOOD</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer__content">
+        <a href="#" class="logo">STREET FOOD</a>
+        <p class="footer__note">
+          Учебный проект. Не является реальным заведением.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
